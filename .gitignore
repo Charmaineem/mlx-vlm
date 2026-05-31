@@ -25,5 +25,9 @@ var/
 # virtual environment
 .myenv
 .venv
+venv/
 .codex_tmp/
 .vscode
+
+# Node
+node_modules/

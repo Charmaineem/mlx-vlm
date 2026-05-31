@@ -1,0 +1,71 @@
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.card {
+  background: var(--ifm-card-background-color, var(--ifm-background-surface-color));
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-2px);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.95rem;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.tall {
+  grid-row: span 2;
+}
+
+.large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+@media (max-width: 996px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wide,
+  .large {
+    grid-column: span 2;
+  }
+
+  .tall {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 576px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .wide,
+  .large,
+  .tall {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
