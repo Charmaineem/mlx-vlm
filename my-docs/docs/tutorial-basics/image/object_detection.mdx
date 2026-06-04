@@ -1,0 +1,257 @@
+---
+id: object_detection
+title: Object Detection
+---
+
+# Object Detection
+
+
+In this example, you will learn how to perform object detection using the MLX-VLM (Vision Language Model) library. 
+
+We will use two different models: `Qwen2-VL` and `Paligemma`, for detecting objects in images and generating bounding boxes.
+
+## Installation
+
+
+
+```python
+pip install -U mlx-vlm
+```
+
+## Import Dependencies
+
+
+```python
+from mlx_vlm import load, apply_chat_template, generate
+from mlx_vlm.utils import load_image
+from utils import parse_bbox, plot_image_with_bboxes
+```
+
+```
+This is a beta version of the video understanding. It may not work as expected.
+```
+## Qwen2-VL
+
+
+```python
+# Load model and processor
+model, processor = load("mlx-community/Qwen2-VL-7B-Instruct-8bit")
+config = model.config
+```
+
+
+```
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]
+```
+```python
+# Load image
+image = "images/desktop_setup.png"
+image = load_image(image)
+image
+```
+
+
+
+
+```
+
+```
+![png](object_detection_files/object_detection_7_0.png)
+```
+
+```
+````python
+messages = [
+    {"role": "system", "content": """
+    You are a helpfull assistant to detect objects in images.
+     When asked to detect elements based on a description you return bounding boxes for all elements in the form of [xmin, ymin, xmax, ymax].
+     When there are more than one result, answer with a list of bounding boxes in the form of [[xmin, ymin, xmax, ymax], [xmin, ymin, xmax, ymax], ...].
+     Response format:
+     ```
+     [{
+        "object": "object_name",
+        "bboxes": [[xmin, ymin, xmax, ymax], [xmin, ymin, xmax, ymax], ...]
+     }, ...]
+     ```
+    """},
+    {"role": "user", "content": "detect all objects in the image"}
+]
+prompt = apply_chat_template(processor, config, messages)
+````
+
+
+```python
+output = generate(
+    model,
+    processor,
+    prompt,
+    image,
+    max_tokens=1000,
+    temperature=0.7,
+    verbose=True,
+)
+```
+
+
+```python
+print(output)
+```
+
+```
+```json
+[
+    {
+        "object": "computer monitor",
+        "bboxes": [
+            [290, 250, 640, 600]
+        ]
+    },
+    {
+        "object": "speaker",
+        "bboxes": [
+            [270, 520, 340, 730]
+        ]
+    },
+    {
+        "object": "speaker",
+        "bboxes": [
+            [650, 350, 720, 560]
+        ]
+    },
+    {
+        "object": "desk",
+        "bboxes": [
+            [170, 450, 820, 999]
+        ]
+    },
+    {
+        "object": "keyboard",
+        "bboxes": [
+            [410, 600, 590, 620]
+        ]
+    },
+    {
+        "object": "mouse",
+        "bboxes": [
+            [600, 590, 660, 620]
+        ]
+    },
+    {
+        "object": "chair",
+        "bboxes": [
+            [250, 900, 750, 1000]
+        ]
+    },
+    {
+        "object": "drum set",
+        "bboxes": [
+            [830, 400, 1000, 999]
+        ]
+    }
+]
+```
+```
+### Plot bounding boxes
+
+
+```python
+objects_data = parse_bbox(output, model_type="qwen")
+plot_image_with_bboxes(image, bboxes=objects_data, model_type="qwen")
+```
+
+
+```
+
+```
+![png](object_detection_files/object_detection_12_0.png)
+```
+
+```
+## Paligemma
+
+
+```python
+# Load model and processor
+model, processor = load("mlx-community/paligemma-3b-mix-224-8bit")
+config = model.config
+```
+
+
+```
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+```
+```python
+# Load image
+image = "images/cats.jpg"
+image = load_image(image)
+image
+```
+
+
+
+
+```
+
+```
+![png](object_detection_files/object_detection_15_0.png)
+```
+
+```
+```python
+# Process prompt
+prompt = "detect cat"
+prompt = apply_chat_template(processor, config, prompt)
+```
+
+
+```python
+output = generate(
+    model,
+    processor,
+    prompt,
+    image,
+    verbose=True,
+)
+```
+
+
+```python
+output
+```
+
+
+
+
+```
+'<loc0046><loc0538><loc0795><loc1022> cat ; <loc0110><loc0000><loc1022><loc0512> cat'
+```
+### Plot bounding boxes
+
+
+```python
+bboxes = parse_bbox(output, model_type="paligemma")
+bboxes
+```
+
+
+
+
+```
+[{'object': 'cat', 'bboxes': [[538, 46, 1022, 795]]},
+ {'object': 'cat', 'bboxes': [[0, 110, 512, 1022]]}]
+```
+```python
+plot_image_with_bboxes(image, bboxes, model_type="paligemma")
+```
+
+
+```
+
+```
+![png](object_detection_files/object_detection_21_0.png)
+```
+
+```
+```python
+
+```

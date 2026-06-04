@@ -1,0 +1,99 @@
+---
+id: ocr_with_region
+title: Ocr With Region
+---
+
+# OCR with Region
+
+
+In this example, you will learn how to perform OCR with Region using the MLX-VLM (Vision Language Model) library. 
+
+We will use `Microsoft's Florence-2`, for OCR with Region in images.
+
+## Installation
+
+
+
+```python
+pip install -U mlx-vlm
+```
+
+## Import Dependencies
+
+
+```python
+from mlx_vlm import load, generate
+import mlx.core as mx
+from PIL import Image
+```
+
+## Florence-2
+
+
+```python
+model_id = 'mlx-community/Florence-2-base-ft-8bit'
+model, processor = load(model_id, {"trust_remote_code": True})
+```
+
+## OCR with Region
+
+
+```python
+prompt = "<OCR_WITH_REGION>"
+image = "images/menu.webp"
+
+```
+
+
+```python
+generated_text = generate(model, processor, image, prompt, temp=0.8, max_tokens=100000, verbose=True)
+image = Image.open(image)
+parsed_answer = processor.post_process_generation("".join(generated_text) + "</s>", task=prompt, image_size=(image.width, image.height))
+```
+
+```
+==========
+Image: images/menu.webp 
+
+Prompt: <OCR_WITH_REGION>
+<s>BORCELE<loc_171><loc_81><loc_389><loc_80><loc_390><loc_105><loc_171><loc_106>Coffee Shop<loc_98><loc_139><loc_397><loc_140><loc_396><loc_191><loc_97><loc_189>MENU<loc_109><loc_196><loc_530><loc_195><loc_531><loc_272><loc_109><loc_273>COFFEE<loc_146><loc_370><loc_316><loc_372><loc_315><loc_396><loc_145><loc_395>Espresso<loc_156><loc_422><loc_259><loc_423><loc_258><loc_439><loc_155><loc_438>5<loc_454><loc_424><loc_488><loc_424><loc_489><loc_437><loc_455><loc_437>Macchiato<loc_570><loc_422><loc_687><loc_422><loc_688><loc_439><loc_570><loc_440>5<loc_872><loc_422><loc_901><loc_423><loc_899><loc_438><loc_871><loc_437>Double Espresso<loc_156><loc_443><loc_341><loc_444><loc_341><loc_461><loc_155><loc_460>$5<loc_455><loc_441><loc_489><loc_440><loc_488><loc_459><loc_454><loc_458>Flat White<loc_568><loc_443><loc_683><loc_444><loc_682><loc_461><loc_568><loc_460>$5<loc_869><loc_445><loc_902><loc_445><loc_901><loc_459><loc_868><loc_458>Latte<loc_155><loc_466><loc_214><loc_467><loc_213><loc_481><loc_154><loc_480>$5<loc_454><loc_465><loc_489><loc_464><loc_488><loc_482><loc_452><loc_483>Cappuccino<loc_570><loc_466><loc_703><loc_467><loc_702><loc_484><loc_569><loc_481>$5<loc_869><loc_465><loc_901><loc_465><loc_899><loc_482><loc_868><loc_482>Americano<loc_155><loc_487><loc_277><loc_488><loc_277><loc_504><loc_156><loc_503>$5<loc_456><loc_486><loc_489><loc_485><loc_490><loc_502><loc_457><loc_502>0E TEA<loc_99><loc_558><loc_242><loc_557><loc_242><loc_582><loc_99><loc_583>NON-COFFEE<loc_513><loc_555><loc_837><loc_555><loc_837><loc_581><loc_513><loc_581>Lemon Tea<loc_155><loc_607><loc_280><loc_607><loc_280><loc_624><loc_155><loc_624>$5<loc_454><loc_605><loc_490><loc_606><loc_488><loc_623><loc_453><loc_622>Hot Chocolate<loc_570><loc_606><loc_730><loc_607><loc_729><loc_624><loc_569><loc_623>$5<loc_869><loc_606><loc_902><loc_606><loc_901><loc_623><loc_868><loc_620>Mango Tea<loc_156><loc_628><loc_281><loc_630><loc_279><loc_644><loc_155><loc_643>$5<loc_456><loc_627><loc_488><loc_628><loc_487><loc_642><loc_455><loc_641>Milkskiake<loc_570><loc_626><loc_681><loc_628><loc_680><loc_644><loc_570><loc_643>$5<loc_871><loc_629><loc_901><loc_630><loc_900><loc_645><loc_869><loc_645>Jasmine<loc_156><loc_650><loc_253><loc_651><loc_252><loc_667><loc_156><loc_665>$5<loc_457><loc_649><loc_488><loc_650><loc_487><loc_666><loc_455><loc_664>Smoothie<loc_569><loc_648><loc_679><loc_649><loc_678><loc_666><loc_569><loc_664>$5<loc_870><loc_651><loc_897><loc_650><loc_899><loc_667><loc_871><loc_668>Green Tea<loc_156><loc_671><loc_272><loc_672><loc_271><loc_688><loc_155><loc_686>$5<loc_455><loc_670><loc_488><loc_671><loc_487><loc_687><loc_454><loc_685>Smoothie<loc_571><loc_649><loc_680><loc_650><loc_679><loc_668><loc_570><loc_664>$5<loc_870><loc_669><loc_900><loc_670><loc_899><loc_688><loc_869><loc_687>Mint Tea<loc_157><loc_691><loc_255><loc_692><loc_254><loc_710><loc_156><loc_708>$5<loc_453><loc_693><loc_486><loc_690><loc_488><loc_709><loc_454><loc_709>Vanilla Milkshake<loc_568><loc_691><loc_765><loc_692><loc_764><loc_710><loc_567><loc_707>$5<loc_870><loc_690><loc_900><loc_689><loc_901><loc_709><loc_871><loc_708>DESSERTS<loc_158><loc_757><loc_361><loc_756><loc_362><loc_781><loc_157><loc_783>Strawberry Waffle<loc_156><loc_807><loc_350><loc_806><loc_351><loc_825><loc_156><loc_826>$5<loc_455><loc_808><loc_488><loc_808><loc_487><loc_823><loc_454><loc_824>Chocolate Waffle<loc_570><loc_805><loc_761><loc_806><loc_761><loc_825><loc_570><loc_824>$5<loc_873><loc_807><loc_902><loc_807><loc_901><loc_823><loc_872><loc_822>Cinnamon Roll<loc_157><loc_827><loc_322><loc_828><loc_321><loc_846><loc_156><loc_845>$5<loc_454><loc_829><loc_488><loc_829><loc_487><loc_844><loc_455><loc_843>Brownies<loc_570><loc_830><loc_673><loc_831><loc_672><loc_847><loc_569><loc_846>$5<loc_872><loc_827><loc_899><loc_828><loc_898><loc_845><loc_870><loc_844>Lemon Pie<loc_157><loc_851><loc_277><loc_852><loc_276><loc_867><loc_156><loc_866>$5<loc_456><loc_849><loc_488><loc_850><loc_487><loc_865><loc_455><loc_864>Cheesecake<loc_570><loc_851><loc_707><loc_852><loc_706><loc_866><loc_569><loc_865>$5<loc_868><loc_852><loc_903><loc_853><loc_904><loc_869><loc_869><loc_867>Croissant<loc_155><loc_872><loc_263><loc_873><loc_262><loc_888><loc_154><loc_887>$5<loc_455><loc_871><loc_489><loc_871><loc_488><loc_889><loc_454><loc_888>Chocolate Muffin<loc_570><loc_870><loc_761><loc_869><loc_761><loc_887><loc_570><loc_886>$5<loc_872><loc_873><loc_901><loc_874><loc_900><loc_888><loc_871><loc_888>
+==========
+Prompt: 59.778 tokens-per-sec
+Generation: 164.655 tokens-per-sec
+```
+```python
+import random
+import numpy as np
+from PIL import ImageDraw
+
+colormap = ['red', 'blue', 'green', 'gray', 'purple', 'orange', 'pink', 'brown', 'gray', 'black']
+def draw_ocr_bboxes(image, prediction, scale=1):
+    draw = ImageDraw.Draw(image)
+    bboxes, labels = prediction['quad_boxes'], prediction['labels']
+    for box, label in zip(bboxes, labels):
+        color = random.choice(colormap)
+        new_box = (np.array(box) * scale).tolist()
+        draw.polygon(new_box, width=3, outline=color)
+        draw.text((new_box[0]+8, new_box[1]+2),
+                    "{}".format(label),
+                    align="right",
+
+                    fill=color)
+
+    display(image)
+
+
+draw_ocr_bboxes(image, parsed_answer["<OCR_WITH_REGION>"])
+```
+
+
+```
+
+```
+![png](ocr_with_region_files/ocr_with_region_10_0.png)
+```
+
+```
+```python
+
+```

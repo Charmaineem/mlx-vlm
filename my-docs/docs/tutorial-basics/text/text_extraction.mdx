@@ -1,0 +1,226 @@
+---
+id: text_extraction
+title: Text Extraction
+---
+
+# Text extraction
+
+In this example, you will learn how to extract text from images/documents and format the output in different ways using MLX-VLM library and `Qwen2-VL` model.
+
+
+## Structured outputs
+- Image to markdown
+- Image to json
+- Image to latex
+
+
+```python
+from mlx_vlm import load, apply_chat_template, generate
+from mlx_vlm.utils import load_image
+```
+
+
+```python
+# Load model and processor
+qwen_vl_model, qwen_vl_processor = load("mlx-community/Qwen2-VL-7B-Instruct-4bit")
+qwen_vl_config = qwen_vl_model.config
+```
+
+## Image to markdown
+
+
+```python
+image = load_image("images/paper.png")
+
+messages = [
+    {"role": "system", "content": """
+    You are an expert at extracting text from images. Format your response in markdown.
+    Format your response as follows:
+    # Title
+    - Authors, Affiliation, Email
+    ## Subtitle
+    ### Subsubtitle
+    Paragraph
+    """},
+    {"role": "user", "content": "Extract all the text from the image."}
+]
+```
+
+
+```python
+# Apply chat template
+prompt = apply_chat_template(qwen_vl_processor, qwen_vl_config, messages)
+```
+
+
+```python
+# Generate text
+qwen_vl_output = generate(
+    qwen_vl_model,
+    qwen_vl_processor,
+    prompt,
+    image,
+    max_tokens=1000,
+    temperature=0.7,
+    verbose=True,
+)
+```
+
+
+```python
+print(qwen_vl_output)
+```
+
+```
+# Reducing Transformer Key-Value-Value Cache Size with Cross-Layer Attention
+
+## Authors, Affiliation, Email
+- **William Brandon** - MIT CSAIL, [wbrandon@csail.mit.edu](mailto:wbrandon@csail.mit.edu)
+- **Mayank Mishra** - MIT-IBM Watson AI Lab, [mmishra@csail.mit.edu](mailto:mmishra@csail.mit.edu)
+- **Aniruddha Nrusimha** - MIT CSAIL, [aniruddha@csail.mit.edu](mailto:aniruddha@csail.mit.edu)
+
+## Abstract
+Key-value (KV) caching plays an essential role in accelerating decoding for transformer-based autoregressive large language models (LLMs). However, the amount of memory required to store the KV cache can become prohibitive at long sequence lengths and large batch sizes. Since the invention of the transformer, two of the most effective interventions discovered for reducing the size of the KV cache have been Multi-Query-Query Attention (MQA) and its generalization, Grouped-Query-Query Attention (GQA). MQA and GQA both modify the design of the attention block so that multiple query heads can share a single key/value head, reducing the number of key/value heads by a large factor while only minimally degrading accuracy. In this paper, we show that it is possible to take Multi-Query-Query Attention a step further by also sharing key and value heads between adjacent layers, yielding a new attention design called Cross-Layer-Attention (CLA). With CLA, we find that it is possible to reduce the size of the KV cache by another 2× while maintaining nearly the same accuracy as unmodified MQA. In experiments training 1B- and 3B-parameter models from scratch, we demonstrate that CLA provides a Pareto improvement over the memory/accuracy trade-offs which are possible with traditional MQA, enabling inference with longer sequence lengths and larger batch sizes than would otherwise be possible.
+```
+```python
+image
+```
+
+
+
+
+```
+
+```
+![png](text_extraction_files/text_extraction_8_0.png)
+```
+
+```
+## Image to json
+
+
+```python
+image = load_image("images/graph.png")
+
+messages = [
+    {"role": "system", "content": "You are an expert at extracting text from images. Format your response in json."},
+    {"role": "user", "content": "Extract the names, labels and y coordinates from the image."}
+]
+```
+
+
+```python
+# Apply chat template
+prompt = apply_chat_template(qwen_vl_processor, qwen_vl_config, messages)
+```
+
+
+```python
+# Generate text
+qwen_vl_output = generate(
+    qwen_vl_model,
+    qwen_vl_processor,
+    prompt,
+    image,
+    max_tokens=1000,
+    temperature=0.7,
+    verbose=True,
+)
+```
+
+
+```python
+print(qwen_vl_output)
+```
+
+```
+```json
+{
+  "names": [
+    "Qwen2-VL-72B-Instruct-4bit"
+  ],
+  "labels": [
+    "Before",
+    "After"
+  ],
+  "y_coordinates": [
+    3.973,
+    5.324
+  ]
+}
+```
+```
+```python
+image
+```
+
+
+
+
+```
+
+```
+![png](text_extraction_files/text_extraction_14_0.png)
+```
+
+```
+## Image to latex
+
+
+```python
+image = load_image("images/latex.png")
+
+messages = [
+    {"role": "user", "content": "Extract the text from the image and format it into latex."}
+]
+```
+
+
+```python
+# Apply chat template
+prompt = apply_chat_template(qwen_vl_processor, qwen_vl_config, messages)
+```
+
+
+```python
+# Generate text
+qwen_vl_output = generate(
+    qwen_vl_model,
+    qwen_vl_processor,
+    prompt,
+    image,
+    max_tokens=1000,
+    temperature=0.7,
+    verbose=True,
+)
+```
+
+
+```python
+# Display latex code, import the necessary libraries
+from IPython.display import Latex
+Latex(qwen_vl_output)
+```
+
+
+
+
+$$\text&#123;FFN&#125;(x) = \max (0, xW_1 + b_1)W_2 + b_2$$
+
+
+
+
+```python
+image
+```
+
+
+
+
+```
+
+```
+![png](text_extraction_files/text_extraction_20_0.png)
+```
+
+```
