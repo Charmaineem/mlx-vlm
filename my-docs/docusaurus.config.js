@@ -12,7 +12,6 @@ import {themes as prismThemes} from 'prism-react-renderer';
 const config = {
   title: 'MLX-VLM',
   tagline: 'Vision Language Models on Apple silicon with MLX',
-  favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -48,21 +47,7 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -74,22 +59,27 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
+      //image: 'img/docusaurus-social-card.jpg',
       colorMode: {
         respectPrefersColorScheme: true,
       },
       navbar: {
         title: 'MLX-VLM',
-        logo: {
+      /* logo: {
           alt: 'My Site Logo',
           src: 'img/logo.svg',
-        },
+        },*/
         items: [
           {
             type: 'docSidebar',
-            sidebarId: 'quickstartSidebar',
+            sidebarId: 'docsSidebar',
             position: 'left',
-            label: 'Quickstart',
+            label: 'Docs',
+          },
+          {
+            href: '/model-guides',
+            label: 'Model Guides',
+            position: 'left',
           },
           {
             type: 'docSidebar',
@@ -97,9 +87,8 @@ const config = {
             position: 'left',
             label: 'Tutorials',
           },
-          {to: '/blog', label: 'Blog', position: 'left'},
-          {
-            href: 'https://github.com/facebook/docusaurus',
+{
+            href: 'https://github.com/Blaizzy/mlx-vlm.git',
             label: 'GitHub',
             position: 'right',
           },
@@ -113,7 +102,7 @@ const config = {
             items: [
               {
                 label: 'Quickstart',
-                to: '/docs/quickstart',
+                to: '/docs/reference/quickstart',
               },
               {
                 label: 'Tutorials',
@@ -134,7 +123,7 @@ const config = {
               },
               {
                 label: 'X',
-                href: 'https://x.com/docusaurus',
+                href: 'https://x.com/Prince_Canuma',
               },
             ],
           },
@@ -142,12 +131,8 @@ const config = {
             title: 'More',
             items: [
               {
-                label: 'Blog',
-                to: '/blog',
-              },
-              {
                 label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
+                href: 'https://github.com/Blaizzy/mlx-vlm.git',
               },
             ],
           },
